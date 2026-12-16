@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="supported-color-schemes" content="dark">
+<meta name="theme-color" content="#040a12">
+<meta name="description" content="黑水渡口：摆渡人——锈湖风格点击式解谜游戏，锈色湖畔与雾潮灯塔的第三部。纯网页、无需下载，约 1 小时：7 个可转身视角，皮带传动、压舱推箱子、罗盘三环、灯语木箱等机关谜题。">
+<meta property="og:title" content="黑水渡口：摆渡人">
+<meta property="og:description" content="锈湖风格点击式解谜游戏三部曲收官之作，约 1 小时，点开即玩。">
+<meta property="og:type" content="website">
+<title>黑水渡口：摆渡人</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 标题画面 -->
+  <div id="title-screen">
+    <div id="title-bg"></div>
+    <div class="title-vignette"></div>
+    <div class="title-content">
+      <div class="title-pre">BLACKWATER CROSSING · 终章</div>
+      <h1 class="title-main">黑水渡口</h1>
+      <div class="title-sub">摆 渡 人</div>
+      <div class="title-tag">一个关于船票、雾与最后一程的解谜之夜</div>
+      <div class="title-btns">
+        <button id="btn-continue" class="btn btn-big hidden">继续游戏</button>
+        <button id="btn-new" class="btn btn-big btn-primary">开始新游戏</button>
+      </div>
+      <div class="title-foot">约 1 小时 · 自动保存进度 · 卡住时点右上角的「提示」</div>
+    </div>
+  </div>
+
+  <!-- 游戏主画面 -->
+  <div id="game" class="hidden">
+    <div id="stage-wrap">
+      <div id="stage"></div>
+
+      <button id="turn-left" class="turn-btn turn-left" aria-label="向左转">
+        <span class="turn-arrow">‹</span>
+      </button>
+      <button id="turn-right" class="turn-btn turn-right" aria-label="向右转">
+        <span class="turn-arrow">›</span>
+      </button>
+
+      <div id="topbar">
+        <div id="room-name">黑水渡口 · 候船区</div>
+        <div id="top-btns">
+          <button id="btn-journal" class="btn btn-small">笔记</button>
+          <button id="btn-hint" class="btn btn-small">提示</button>
+        </div>
+      </div>
+
+      <div id="tooltip" class="hidden"></div>
+
+      <div id="dlg" class="hidden">
+        <div id="dlg-who"></div>
+        <div id="dlg-text"></div>
+        <div id="dlg-next">▼</div>
+      </div>
+
+      <div id="inv-wrap">
+        <div id="inv-info"></div>
+        <div id="inventory"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-layer" class="hidden"></div>
+  <div id="fade"></div>
+  <div id="cinema" class="hidden"></div>
+
+  <!-- 手机竖屏提示层 -->
+  <div id="rotate-tip" role="dialog" aria-label="请横屏游玩">
+    <div class="rotate-phone" aria-hidden="true">
+      <svg viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="6" width="36" height="84" rx="7" fill="#0d151c" stroke="#e0b866" stroke-width="3"/>
+        <rect x="20" y="16" width="24" height="58" rx="2" fill="#1c2a34"/>
+        <circle cx="32" cy="82" r="3" fill="#e0b866"/>
+      </svg>
+    </div>
+    <h2 class="rotate-title">请把手机横过来</h2>
+    <p class="rotate-text">这个游戏是 16:9 的横屏画面，横过来才看得清、点得准。</p>
+    <ul class="rotate-list">
+      <li>先关掉手机的<b>「方向锁定 / 竖屏锁定」</b>（iPhone 从右上角下拉打开控制中心；安卓下拉快捷开关）。</li>
+      <li>如果是在 QQ 里点开的，先点右上角菜单<b>「在浏览器中打开」</b>。</li>
+      <li>关掉锁定后把手机横过来，这个提示会自动消失。</li>
+    </ul>
+    <div class="rotate-btns">
+      <button id="btn-try-landscape" class="btn btn-primary">全屏并尝试横屏</button>
+      <button id="btn-portrait-ok" class="btn">就用竖屏继续</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/logic.js"></script>
+<script src="js/art-core.js"></script>
+<script src="js/art-scenes-1.js"></script>
+<script src="js/art-scenes-2.js"></script>
+<script src="js/art-modals.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
