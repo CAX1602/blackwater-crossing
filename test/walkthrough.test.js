@@ -36,7 +36,8 @@ ev = RL.interact(s, 'cabin_keeper'); ok(hasSay(ev));
 ev = RL.interact(s, 'cabin_chest'); ok(hasModal(ev), 'chest modal');
 let res = RL.submitChest(s, [5, 6, 1]); eq(res.ok, false); ok(!s.flags.chestOpened);
 res = RL.submitChest(s, [5, 6, 2]); eq(res.ok, true);
-ok(s.flags.chestOpened && s.inventory.includes('tickets'), 'got tickets from chest');
+ok(s.flags.chestOpened && ['ticket_1', 'ticket_2', 'ticket_3'].every(id => s.inventory.includes(id)), 'got three separate tickets from chest');
+ok(!s.inventory.includes('tickets'), 'no bundled tickets item');
 ev = RL.interact(s, 'cabin_hatch'); eq(ev[0].view, 'hold.cargo'); eq(ev[0].scene, 'hold');
 
 // 货舱 · 压舱货位（推箱子）
@@ -99,11 +100,11 @@ ev = RL.interact(s, 'bow_horn'); ok(s.flags.hornBlown, 'horn blown');
 ev = RL.interact(s, 'bow_rope'); ok(hasSay(ev) && !s.flags.ropeOff, 'rope refused before everything ready');
 
 // 发船票：客舱两人 + 候船区女人
-ev = RL.interact(s, 'cabin_crow'); ok(s.flags.ticketCrow && s.inventory.includes('tickets'));
-ev = RL.interact(s, 'cabin_keeper'); ok(s.flags.ticketKeeper && s.inventory.includes('tickets'));
+ev = RL.interact(s, 'cabin_crow'); ok(s.flags.ticketCrow && !s.inventory.includes('ticket_2') && s.inventory.includes('ticket_1') && s.inventory.includes('ticket_3'), 'crow takes ticket_2, one ticket consumed');
+ev = RL.interact(s, 'cabin_keeper'); ok(s.flags.ticketKeeper && !s.inventory.includes('ticket_3') && s.inventory.includes('ticket_1'), 'keeper takes ticket_3');
 ev = RL.interact(s, 'cabin_crow'); ok(hasSay(ev), 'crow idle after ticket');
 ev = RL.interact(s, 'cabin_gangway'); eq(ev[0].scene, 'pier'); eq(ev[0].view, 'pier.boat');
-ev = RL.interact(s, 'wait_woman'); ok(s.flags.ticketWoman && s.flags.ticketsOk && !s.inventory.includes('tickets'), 'tickets all given');
+ev = RL.interact(s, 'wait_woman'); ok(s.flags.ticketWoman && s.flags.ticketsOk && !['ticket_1', 'ticket_2', 'ticket_3'].some(id => s.inventory.includes(id)), 'tickets all given, inventory empty of tickets');
 ev = RL.interact(s, 'wait_woman'); ok(hasSay(ev), 'woman idle after ticket');
 
 // 解缆 & 起航
@@ -220,7 +221,7 @@ console.log('PASS puzzle units');
     }
     if (!f.chestOpened) { RL.submitChest(t, [5, 6, 2]); continue; }
     if (!f.ticketsOk) {
-      if (!t.inventory.includes('tickets')) { run('cabin_chest'); continue; }
+      if (!t.inventory.some(id => id.indexOf('ticket_') === 0)) { run('cabin_chest'); continue; }
       if (!f.ticketCrow) { run('cabin_crow'); continue; }
       if (!f.ticketKeeper) { run('cabin_keeper'); continue; }
       run('wait_woman');
@@ -237,7 +238,7 @@ console.log('PASS puzzle units');
 
 // ============ 4. 全交互点 fuzz ============
 {
-  const itemIds = ['crank', 'horn_handle', 'tickets'];
+  const itemIds = ['crank', 'horn_handle', 'ticket_1', 'ticket_2', 'ticket_3'];
   const hss = Object.keys(RL.HOTSPOT_NAMES).concat(['ticket_wait', 'ticket_boat', 'ticket_wheel', 'ticket_cargo', 'ticket_engine']);
   for (const hs of hss) {
     const st = RL.newState();
@@ -259,7 +260,9 @@ console.log('PASS puzzle units');
   const st = RL.newState();
   ok(Array.isArray(RL.interact(st, 'nope')), 'unknown hotspot safe');
   ok(Array.isArray(RL.interact(st, 'wait_board', 'nope')), 'unknown item safe');
-  ok(Array.isArray(RL.combine(st, 'crank', 'tickets')), 'combine safe');
+  ok(Array.isArray(RL.combine(st, 'crank', 'ticket_1')), 'combine safe');
+  // 船票是三个独立的物品定义
+  ok(RL.ITEMS.ticket_1 && RL.ITEMS.ticket_2 && RL.ITEMS.ticket_3 && !RL.ITEMS.tickets, 'three ticket items defined');
   console.log('PASS fuzz');
 }
 

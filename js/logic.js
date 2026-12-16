@@ -5,7 +5,9 @@
   var ITEMS = {
     crank:       { name: '摇柄', desc: '一只黄铜摇柄，一头是插销，一头是磨得发亮的木握把。' },
     horn_handle: { name: '汽笛拉柄', desc: '一只沉甸甸的黄铜拉柄，柄身上刻着一只睁着眼的猫头鹰。' },
-    tickets:     { name: '三张旧船票', desc: '三张去往对岸的旧船票。票根上都印着同一行小字：「单程」。' }
+    ticket_1:    { name: '船票·壹', desc: '去往对岸的旧船票，票根上印着「单程」。角落用铅笔标着「壹」。' },
+    ticket_2:    { name: '船票·贰', desc: '去往对岸的旧船票，票根上印着「单程」。角落用铅笔标着「贰」。' },
+    ticket_3:    { name: '船票·叁', desc: '去往对岸的旧船票，票根上印着「单程」。角落用铅笔标着「叁」。' }
   };
 
   var SCENE_NAMES = { pier: '黑水渡口', deck: '夜枭号', hold: '货舱' };
@@ -180,7 +182,7 @@
     if (state.flags.chestOpened) return { ok: true, events: [] };
     if (digits[0] === 5 && digits[1] === 6 && digits[2] === 2) {
       state.flags.chestOpened = true;
-      addItem(state, 'tickets');
+      addItem(state, 'ticket_1'); addItem(state, 'ticket_2'); addItem(state, 'ticket_3');
       addNote(state, { id: 'chest_done', title: '船长木箱里的东西', text: '密码 5-6-2（两短、两长、一短）。木箱里是三张旧船票，票根上都印着「单程」。' });
       return {
         ok: true,
@@ -223,12 +225,17 @@
     if (n === OLD_TICKET_TOTAL) ev.push({ who: 'narr', text: '五张旧船票都收齐了。票根上的日期，是很多年前的同一个雾夜。' });
     return [say(ev)];
   }
+  // 三张船票是三个独立物品：女人拿「壹」、鸦先生拿「贰」、守夜人拿「叁」
+  var TICKET_FOR = { ticketWoman: 'ticket_1', ticketCrow: 'ticket_2', ticketKeeper: 'ticket_3' };
+  function isTicket(id) { return id === 'ticket_1' || id === 'ticket_2' || id === 'ticket_3'; }
+  function hasAnyTicket(state) { return has(state, 'ticket_1') || has(state, 'ticket_2') || has(state, 'ticket_3'); }
   function giveTicketTo(state, who) {
     var f = state.flags;
+    if (!has(state, TICKET_FOR[who])) return false;
+    removeItem(state, TICKET_FOR[who]);
     f[who] = true;
     var done = !!(f.ticketWoman && f.ticketCrow && f.ticketKeeper);
-    if (done && has(state, 'tickets')) {
-      removeItem(state, 'tickets');
+    if (done) {
       f.ticketsOk = true;
       addNote(state, { id: 'tickets_done', title: '船票都给出去了', text: '三张船票分别交给了：候船区的女人、客舱里的鸦先生和守夜人。人都齐了。' });
     }
@@ -275,9 +282,9 @@
   }
   function womanHandler(state, item) {
     var f = state.flags;
-    if (item && item !== 'tickets') return null;
+    if (item && !isTicket(item)) return null;
     if (f.ticketWoman) return S('她抱着相框，安静得像一截影子。');
-    if (item === 'tickets' || has(state, 'tickets')) {
+    if (isTicket(item) || hasAnyTicket(state)) {
       var done = giveTicketTo(state, 'ticketWoman');
       var ev = [
         { who: 'you', text: '你的票。' },
@@ -390,9 +397,9 @@
   }
   function crowHandler(state, item) {
     var f = state.flags;
-    if (item && item !== 'tickets') return null;
+    if (item && !isTicket(item)) return null;
     if (f.ticketCrow) return S('鸦先生端着空碗望着舷窗外，斗篷上还带着旅馆的柴火味。');
-    if (item === 'tickets' || has(state, 'tickets')) {
+    if (isTicket(item) || hasAnyTicket(state)) {
       var done = giveTicketTo(state, 'ticketCrow');
       var ev = [
         { who: 'you', text: '你的票。' },
@@ -407,9 +414,9 @@
   }
   function keeperHandler(state, item) {
     var f = state.flags;
-    if (item && item !== 'tickets') return null;
+    if (item && !isTicket(item)) return null;
     if (f.ticketKeeper) return S('守夜人把黄铜头盔夹在腋下，站得笔直。面罩里那点微光，正对着舷窗的方向。');
-    if (item === 'tickets' || has(state, 'tickets')) {
+    if (isTicket(item) || hasAnyTicket(state)) {
       var done = giveTicketTo(state, 'ticketKeeper');
       var ev = [
         { who: 'you', text: '你的票。' },
@@ -578,8 +585,8 @@
       return deep ? '信号灯：两短=5，两长=6，一短=2 → 船长木箱密码 562。' : '把信号灯的三组闪法和黑板上的灯语表对一对：两短、两长、一短。';
     }
     if (!f.ticketsOk) {
-      if (!has_('tickets')) return '打开客舱里的船长木箱，取出三张船票。';
-      return deep ? '把三张船票分别交给：候船区黑板旁抱相框的女人、客舱里的鸦先生、客舱里的守夜人（选中船票再点他们）。' : '三张船票要发给三位客人：候船区的女人，客舱里的鸦先生和守夜人。';
+      if (!hasAnyTicket(state)) return '打开客舱里的船长木箱，取出三张船票。';
+      return deep ? '把三张船票分别交给：候船区黑板旁抱相框的女人（壹）、客舱里的鸦先生（贰）、客舱里的守夜人（叁）——选中船票再点他们。' : '三张船票要发给三位客人：候船区的女人，客舱里的鸦先生和守夜人。';
     }
     if (!f.hornReady) return deep ? '选中「汽笛拉柄」，到船头（驾驶室左转）把它套在汽笛的拉杆上。' : '汽笛还缺拉柄。拿到罗盘暗格里的拉柄后，去船头装上。';
     if (!f.hornBlown) return deep ? '在船头，点已经装好拉柄的汽笛（汽笛拉杆）。' : '拉柄装好了，拉一下船头的汽笛。';

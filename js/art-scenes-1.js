@@ -410,10 +410,11 @@
         '<text x="869" y="534" text-anchor="middle" font-size="10" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#2a1c0c">灯语所指</text>' +
         '<rect x="752" y="596" width="26" height="14" fill="#2a1c12" stroke="#0b0d10" stroke-width="3"/><rect x="960" y="596" width="26" height="14" fill="#2a1c12" stroke="#0b0d10" stroke-width="3"/>';
     } else {
-      o += '<rect x="744" y="516" width="250" height="90" rx="4" fill="url(#woodG)" stroke="#0b0d10" stroke-width="6"/>' +
-        '<rect x="760" y="524" width="218" height="54" rx="3" fill="#0a0706"/>' +
-        '<path d="M 752 516 Q 752 462 806 456 L 932 456 Q 986 462 986 516 Z" fill="#3f2a1a" stroke="#0b0d10" stroke-width="6" transform="rotate(-118 760 512) translate(-14 -34)"/>' +
-        '<path d="M 768 458 L 768 604 M 970 458 L 970 604" stroke="#8a6330" stroke-width="10" opacity=".85"/>' +
+      o += '<path d="M 752 516 Q 752 408 870 402 Q 988 408 988 516 Z" fill="#3f2a1a" stroke="#0b0d10" stroke-width="6"/>' +
+        '<path d="M 770 510 Q 776 438 870 432 Q 964 438 970 510 Z" fill="#0c0908" stroke="#0b0d10" stroke-width="4"/>' +
+        '<rect x="744" y="516" width="250" height="90" rx="4" fill="url(#woodG)" stroke="#0b0d10" stroke-width="6"/>' +
+        '<path d="M 752 520 L 986 520" stroke="#0b0d10" stroke-width="4" opacity=".7"/>' +
+        '<path d="M 768 520 L 768 604 M 970 520 L 970 604" stroke="#8a6330" stroke-width="10" opacity=".85"/>' +
         '<rect x="752" y="596" width="26" height="14" fill="#2a1c12" stroke="#0b0d10" stroke-width="3"/><rect x="960" y="596" width="26" height="14" fill="#2a1c12" stroke="#0b0d10" stroke-width="3"/>';
     }
     o += '</g>';

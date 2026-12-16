@@ -97,13 +97,19 @@
           '<circle cx="22" cy="20" r="1.6" fill="#e8c377"/><circle cx="42" cy="20" r="1.6" fill="#e8c377"/>' +
           '<path d="M 32 30 L 32 52" stroke="#8a6330" stroke-width="2.5"/></g>';
         break;
-      case 'tickets':
-        s = '<g transform="rotate(-10 32 34)"><rect x="10" y="24" width="42" height="22" rx="2" fill="#cdb88e" ' + sw + '/>' +
-          '<path d="M 22 24 L 22 46" stroke="#8a744a" stroke-width="2" stroke-dasharray="3 3"/><circle cx="38" cy="35" r="4.5" fill="none" stroke="#9b3a26" stroke-width="2.2"/></g>' +
-          '<g transform="rotate(5 34 30)"><rect x="14" y="18" width="42" height="22" rx="2" fill="#d8c69c" ' + sw + '/>' +
-          '<path d="M 26 18 L 26 40" stroke="#8a744a" stroke-width="2" stroke-dasharray="3 3"/><circle cx="42" cy="29" r="4.5" fill="none" stroke="#9b3a26" stroke-width="2.2"/>' +
-          '<path d="M 17 24 L 23 24 M 17 30 L 23 30" stroke="#6b5a40" stroke-width="2"/></g>';
+      case 'ticket_1':
+      case 'ticket_2':
+      case 'ticket_3': {
+        var num = { ticket_1: '壹', ticket_2: '贰', ticket_3: '叁' }[id];
+        var rot = { ticket_1: -9, ticket_2: 3, ticket_3: 12 }[id];
+        s = '<g transform="rotate(' + rot + ' 32 32)">' +
+          '<rect x="11" y="16" width="42" height="32" rx="2" fill="#d8c69c" ' + sw + '/>' +
+          '<path d="M 22 16 L 22 48" stroke="#8a744a" stroke-width="2.2" stroke-dasharray="3 3"/>' +
+          '<path d="M 15 25 L 20 25 M 15 32 L 20 32 M 15 39 L 20 39" stroke="#6b5a40" stroke-width="2"/>' +
+          '<text x="38" y="39" text-anchor="middle" font-size="20" font-weight="bold" font-family="\'KaiTi\',\'STKaiti\',serif" fill="#8a2a1c">' + num + '</text>' +
+          '<circle cx="46" cy="23" r="3.6" fill="none" stroke="#9b3a26" stroke-width="1.8"/></g>';
         break;
+      }
       default:
         s = '<circle cx="32" cy="32" r="18" fill="#3a2a1c" ' + sw + '/>';
     }
